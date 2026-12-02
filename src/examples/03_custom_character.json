@@ -1,0 +1,17 @@
+{
+  "project": { "title": "Custom Character", "resolution": "1280x720" },
+  "characters": [{
+    "id": "captain", "template": "hero", "name": "Captain Vale", "scale": 1.15,
+    "appearance": {
+      "skin": "brown", "jacket": "#6b2a2a", "pants": "navy", "belt": "gold", "hair": "afro", "hairColor": "#1e1612",
+      "hat": "cap", "hatColor": "#2a2f45", "accessories": ["sunglasses", "cape", "beard"], "held": "torch",
+      "proportions": { "height": 1.1, "head": 1.2, "legs": 1.15, "arms": 1.05, "width": 1.1 },
+      "headShape": { "w": 1.1, "round": 0.4 }
+    }
+  }],
+  "scenes": [{
+    "environment": "void", "lighting": "golden_hour", "duration": 8,
+    "actors": [{ "character": "captain", "at": [0, 0], "actions": [{ "do": "expr", "expr": "smirk" }, "wave 2", { "do": "turn", "to": 90, "dur": 2 }] }],
+    "camera": [{ "preset": "full", "dur": 3 }, { "preset": "orbit", "dur": 5, "dist": 9 }]
+  }]
+}

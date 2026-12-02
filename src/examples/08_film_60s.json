@@ -1,0 +1,43 @@
+{
+  "project": { "title": "The Last Survivor", "resolution": "1920x1080", "fps": 30,
+    "style": { "grade": "cinematic", "transition": "fade", "music": "tension" },
+    "defaults": { "ease": "inOut" } },
+  "library": {
+    "animations": {
+      "check_flashlight": [
+        { "do": "hold", "held": "flashlight" },
+        { "do": "look", "t": 0, "dur": 3, "at": [8, 0, -6] },
+        { "do": "keys", "t": 0, "dur": 3, "keys": [{ "t": 0, "joints": { "armR": [-70, 0, 0] } }, { "t": 1.5, "joints": { "armR": [-95, 30, 0] } }, { "t": 3, "joints": { "armR": [-70, -10, 0] } }] }
+      ]
+    }
+  },
+  "characters": [
+    { "id": "hero", "template": "survivor", "appearance": { "outfit": "dark_jacket", "scarf": "maroon" } },
+    { "id": "kid", "template": "child", "appearance": { "hoodie": true, "shirt": "teal" } },
+    { "id": "stranger", "template": "stranger" }
+  ],
+  "scenes": [
+    { "id": "s1_walk", "environment": "dark_forest", "lighting": "moonlight", "weather": "wind", "duration": 12,
+      "actors": [{ "character": "hero", "at": [-14, 4], "face": 80, "held": "flashlight" }],
+      "beats": [{ "preset": "cinematic_walk", "target": "hero", "to": [10, 0], "dur": 12 }],
+      "narration": [{ "text": "Three winters since the lights went out." }, { "text": "I stopped counting the ones I lost." }] },
+    { "id": "s2_camp", "environment": "forest", "lighting": "firelight", "duration": 13, "music": "sad",
+      "props": [{ "type": "campfire", "at": [0, 0] }],
+      "actors": [{ "character": "hero", "at": [-3, 3], "face": 40, "actions": ["walk 2 to=-2.5,1.5", "sit"] }, { "character": "kid", "at": [3, 3], "face": -40, "actions": ["wait 1", "walk 2 to=2.5,1.5", "sit"] }],
+      "beats": [{ "preset": "emotional_conversation", "target": "kid", "with": "hero", "mood": "tender", "t": 3, "dur": 10 }],
+      "narration": [{ "t": 1, "text": "Then I found her. Small, stubborn, alive.", "who": "hero" }] },
+    { "id": "s3_reveal", "environment": "dark_forest", "lighting": "moonlight", "duration": 12, "music": "horror",
+      "actors": [{ "character": "hero", "at": [-2, 4], "face": 90, "actions": ["check_flashlight"] }, { "character": "stranger", "at": [15, -3] }],
+      "beats": [{ "preset": "scary_reveal", "target": "stranger", "with": "hero", "dur": 12, "camera": { "zoom": 1.25 } }],
+      "fx": [{ "fx": "flash", "t": 6, "dur": 0.4, "intensity": 0.4 }], "sfx": [{ "t": 6, "sound": "thunder" }],
+      "narration": [{ "t": 2, "text": "Something was following us." }] },
+    { "id": "s4_chase", "environment": "city_street", "lighting": "night_street", "weather": "rain", "duration": 12, "music": "action",
+      "actors": [{ "character": "hero", "at": [-20, 0], "face": 90 }, { "character": "stranger", "at": [-30, 0], "face": 90 }],
+      "beats": [{ "preset": "chase_sequence", "target": "hero", "with": "stranger", "dur": 11 }] },
+    { "id": "s5_dawn", "environment": "meadow", "time": [5.5, 7.5], "duration": 11, "music": "hopeful", "transition": { "type": "fade", "dur": 1.2 },
+      "actors": [{ "character": "hero", "at": [-4, 8], "face": 180 }, { "character": "kid", "at": [-1, 8], "face": 180 }],
+      "beats": [{ "preset": "slow_motion_reveal", "target": "hero", "dur": 11, "dist": 8 }],
+      "actors_note": "kid follows",
+      "narration": [{ "t": 2, "text": "But every dawn, we were still here." }] }
+  ]
+}

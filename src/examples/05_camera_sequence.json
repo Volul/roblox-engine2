@@ -1,0 +1,19 @@
+{
+  "project": { "title": "Camera Sequence", "resolution": "1280x720" },
+  "characters": [{ "id": "a", "template": "detective" }, { "id": "b", "template": "stranger" }],
+  "scenes": [{
+    "environment": "city_street", "lighting": "night_street", "weather": "rain", "duration": 20,
+    "actors": [
+      { "character": "a", "at": [-5, 1], "face": 90, "actions": ["walk 4 dist=7", "look 2 at=b"] },
+      { "character": "b", "at": [8, 1], "face": -90, "actions": ["wait 5", "walk 6 to=a stop=4"] }
+    ],
+    "camera": [
+      { "preset": "establishing", "dur": 3 },
+      { "preset": "crane_down", "target": "a", "dur": 3, "blend": 0.8 },
+      { "preset": "tracking_shot", "target": "a", "dur": 4, "dof": 0.3 },
+      { "preset": "over_shoulder", "target": "a", "with": "b", "dur": 3, "dof": 0.5 },
+      { "preset": "orbit", "target": "b", "dur": 4, "zoom": 1.2, "blend": 0.5 },
+      { "preset": "path", "dur": 3, "path": [{ "t": 0, "pos": [0, 2, 14], "look": [0, 2, 0] }, { "t": 0.5, "pos": [6, 5, 10] }, { "t": 1, "pos": [10, 1, 4], "fov": 30 }] }
+    ]
+  }]
+}

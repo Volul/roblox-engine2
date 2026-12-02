@@ -1,0 +1,12 @@
+{
+  "project": { "title": "Dynamic Lighting", "resolution": "1280x720" },
+  "characters": [{ "id": "hero", "template": "survivor" }],
+  "scenes": [{
+    "environment": { "preset": "meadow", "density": 0.5 }, "time": [17, 22], "weather": { "type": "rain", "intensity": 0.6, "wind": 0.5 }, "duration": 12,
+    "actors": [{ "character": "hero", "at": [0, 0], "face": 160, "actions": ["wait 1", "look 3 at=-10,-8", "walk 5 dist=4"] }],
+    "props": [{ "type": "campfire", "at": [3, -1] }],
+    "camera": [{ "preset": "medium", "dur": 6, "angle": 150 }, { "preset": "crane_up", "dur": 6, "blend": 1 }],
+    "fx": [{ "fx": "fireflies", "at": [0, 1.5, 0], "size": 9 }, { "fx": "flash", "t": 7, "dur": 0.5, "intensity": 0.7 }],
+    "sfx": [{ "t": 7, "sound": "thunder" }]
+  }]
+}

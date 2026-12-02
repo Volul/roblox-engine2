@@ -1,0 +1,21 @@
+{
+  "project": { "title": "Primitives Only: Noise, Fear, Fall", "resolution": "1280x720" },
+  "characters": [{ "id": "hero", "template": "survivor" }],
+  "scenes": [{
+    "environment": "dark_forest", "lighting": "moonlight", "duration": 9,
+    "actors": [{ "character": "hero", "at": [0, 0], "face": 0, "actions": [
+      { "do": "wait", "dur": 1 },
+      { "do": "pose", "dur": 1.2, "joints": { "head": [-5, 35, 0], "torso": [0, 12, 0] }, "in": 0.15, "out": 0.4 },
+      { "do": "turn", "to": 180, "dur": 2.6, "ease": "inOut", "t": 1.6 },
+      { "do": "expr", "expr": "scared", "t": 3.2 },
+      { "do": "step", "dir": "back", "n": 2, "dur": 1.5, "t": 4.3 },
+      { "do": "keys", "t": 5.9, "hold": true, "dur": 1.5, "keys": [
+        { "t": 0, "joints": { "body": [0, 0, 0] } },
+        { "t": 0.5, "joints": { "body": [-30, 0, 4], "armL": [-30, 0, -80], "armR": [-30, 0, 80] }, "ease": "in" },
+        { "t": 1.1, "joints": { "body": [-90, 0, 0], "offset": [0, 0.55, 0], "armL": [0, 0, -50], "armR": [0, 0, 50] }, "ease": "in" },
+        { "t": 1.5, "joints": { "body": [-88, 0, 0], "offset": [0, 0.55, 0] }, "ease": "out" }] }
+    ] }],
+    "camera": [{ "preset": "medium", "dur": 4.3 }, { "preset": "dolly_in", "dur": 3, "blend": 0.6 }, { "preset": "high_angle", "dur": 2, "blend": 0.8 }],
+    "sfx": [{ "t": 1, "sound": "creak" }, { "t": 7, "sound": "impact" }]
+  }]
+}

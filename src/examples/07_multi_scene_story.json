@@ -1,0 +1,20 @@
+{
+  "project": { "title": "The Stranger", "resolution": "1280x720", "fps": 30, "style": { "grade": "cinematic", "transition": "fade" } },
+  "characters": [
+    { "id": "mara", "template": "woman", "appearance": { "outfit": "winter_coat", "hairColor": "auburn" } },
+    { "id": "stranger", "template": "stranger" },
+    { "id": "doc", "template": "doctor" }
+  ],
+  "scenes": [
+    { "id": "arrival", "environment": "suburb", "lighting": "golden_hour", "duration": 8, "music": "hopeful",
+      "actors": [{ "character": "mara", "at": [-12, 2], "face": 90 }],
+      "beats": [{ "preset": "cinematic_walk", "target": "mara", "to": [6, 2], "dur": 8 }],
+      "narration": [{ "text": "Mara came home after three years away." }] },
+    { "id": "visit", "environment": "living_room", "lighting": "interior_warm", "duration": 9,
+      "actors": [{ "character": "mara", "at": [-3, 2], "face": 90 }, { "character": "doc", "at": [3, 2], "face": -90 }],
+      "beats": [{ "preset": "emotional_conversation", "target": "doc", "with": "mara", "mood": "sad", "dur": 9 }] },
+    { "id": "night", "environment": "dark_forest", "lighting": "moonlight", "duration": 9, "music": "horror",
+      "actors": [{ "character": "mara", "at": [-3, 3], "face": 90 }, { "character": "stranger", "at": [14, -4] }],
+      "beats": [{ "preset": "scary_reveal", "target": "stranger", "with": "mara", "dur": 9, "camera": { "zoom": 1.3 } }] }
+  ]
+}

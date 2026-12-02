@@ -1,0 +1,17 @@
+{
+  "project": { "title": "Three Characters", "resolution": "1280x720", "fps": 30 },
+  "characters": [
+    { "id": "ann", "template": "woman" },
+    { "id": "bob", "template": "businessman" },
+    { "id": "kid", "template": "child" }
+  ],
+  "scenes": [{
+    "environment": "park", "lighting": "golden_hour", "duration": 9,
+    "actors": [
+      { "character": "ann", "at": [-6, 0], "face": 90, "actions": ["walk 4 to=-1,3", "wave 2", "cheer 2"] },
+      { "character": "bob", "at": [6, 2], "face": -90, "actions": ["wait 1", "walk 3 to=2,2", "shrug", "nod"] },
+      { "character": "kid", "at": [0, -6], "actions": ["run 3 to=0,4", "jump", "laugh 2"] }
+    ],
+    "camera": [{ "preset": "wide", "target": "all", "dur": 4 }, { "preset": "orbit", "target": "all", "dur": 5, "dist": 22 }]
+  }]
+}

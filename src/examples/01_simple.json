@@ -1,0 +1,10 @@
+{
+  "project": { "title": "Simple Scene", "resolution": "1280x720", "fps": 30 },
+  "characters": [{ "id": "hero", "template": "survivor" }],
+  "scenes": [{
+    "environment": "dark_forest",
+    "lighting": "moonlight",
+    "actors": [{ "character": "hero", "at": [-8, 0], "face": 90, "actions": ["walk 5 to=8,0"] }],
+    "camera": ["wide 2", { "preset": "tracking_shot", "target": "hero", "dur": 4 }]
+  }]
+}
